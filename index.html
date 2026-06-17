@@ -1,0 +1,1534 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Algèbre Linéaire — Cours Complet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-chtml.min.js"></script>
+<style>
+:root {
+  --bg: #0a0e1a;
+  --bg2: #0f1528;
+  --bg3: #141c35;
+  --card: #111827;
+  --border: rgba(99,120,255,0.15);
+  --border2: rgba(99,120,255,0.3);
+  --accent: #6378ff;
+  --accent2: #a78bfa;
+  --accent3: #38bdf8;
+  --gold: #f59e0b;
+  --green: #10b981;
+  --red: #f87171;
+  --text: #e2e8f0;
+  --text2: #94a3b8;
+  --text3: #64748b;
+  --mono: 'JetBrains Mono', monospace;
+  --sans: 'Inter', sans-serif;
+  --serif: 'Playfair Display', serif;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.7;
+  min-height: 100vh;
+}
+
+/* HERO */
+.hero {
+  background: linear-gradient(135deg, #0a0e1a 0%, #0f1a3a 50%, #0a0e1a 100%);
+  border-bottom: 1px solid var(--border);
+  padding: 60px 24px 48px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 600px 300px at 30% 50%, rgba(99,120,255,0.07) 0%, transparent 70%),
+    radial-gradient(ellipse 400px 200px at 70% 50%, rgba(167,139,250,0.06) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-badge {
+  display: inline-block;
+  background: rgba(99,120,255,0.12);
+  border: 1px solid rgba(99,120,255,0.3);
+  color: var(--accent2);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 5px 14px;
+  border-radius: 20px;
+  margin-bottom: 20px;
+}
+.hero h1 {
+  font-family: var(--serif);
+  font-size: clamp(32px, 5vw, 62px);
+  font-weight: 900;
+  line-height: 1.1;
+  margin-bottom: 16px;
+  background: linear-gradient(135deg, #e2e8f0 0%, var(--accent2) 50%, var(--accent3) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.hero p {
+  color: var(--text2);
+  font-size: 16px;
+  max-width: 580px;
+  margin: 0 auto 28px;
+}
+.hero-stats {
+  display: flex;
+  justify-content: center;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+.hero-stat { text-align: center; }
+.hero-stat .num {
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--accent);
+  font-family: var(--serif);
+}
+.hero-stat .label { font-size: 12px; color: var(--text3); margin-top: 2px; }
+
+/* LAYOUT */
+.layout { display: flex; min-height: calc(100vh - 300px); }
+
+/* SIDEBAR */
+.sidebar {
+  width: 260px;
+  min-width: 260px;
+  background: var(--bg2);
+  border-right: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  padding: 24px 0;
+}
+.sidebar::-webkit-scrollbar { width: 4px; }
+.sidebar::-webkit-scrollbar-track { background: transparent; }
+.sidebar::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 2px; }
+.sidebar-title {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text3);
+  padding: 0 20px 10px;
+}
+.nav-module {
+  padding: 0;
+}
+.nav-module-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 20px;
+  cursor: pointer;
+  color: var(--text2);
+  font-size: 13px;
+  font-weight: 500;
+  transition: color 0.2s;
+  text-decoration: none;
+}
+.nav-module-header:hover { color: var(--text); }
+.nav-module-header.active { color: var(--accent2); }
+.nav-num {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--accent);
+  min-width: 22px;
+  font-weight: 500;
+}
+.nav-divider { height: 1px; background: var(--border); margin: 8px 20px; }
+
+/* MAIN */
+.main {
+  flex: 1;
+  max-width: 900px;
+  padding: 40px 32px 80px;
+  min-width: 0;
+}
+
+/* MODULE */
+.module {
+  margin-bottom: 64px;
+  scroll-margin-top: 24px;
+}
+.module-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 28px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+}
+.module-num {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--accent);
+  background: rgba(99,120,255,0.1);
+  border: 1px solid rgba(99,120,255,0.2);
+  padding: 4px 10px;
+  border-radius: 6px;
+  margin-top: 4px;
+  white-space: nowrap;
+}
+.module-title {
+  font-family: var(--serif);
+  font-size: clamp(20px, 3vw, 28px);
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.2;
+}
+.module-subtitle {
+  font-size: 13px;
+  color: var(--text3);
+  margin-top: 4px;
+}
+
+/* SECTION */
+.section { margin-bottom: 32px; }
+.section h3 {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent2);
+  margin-bottom: 12px;
+}
+.section p { color: var(--text2); margin-bottom: 10px; }
+
+/* DEFINITION BOX */
+.def-box {
+  background: rgba(99,120,255,0.06);
+  border: 1px solid rgba(99,120,255,0.2);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  padding: 16px 20px;
+  margin: 16px 0;
+}
+.def-box .def-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+.def-box p { color: var(--text); margin: 0; }
+
+/* THEOREM BOX */
+.theorem-box {
+  background: rgba(167,139,250,0.06);
+  border: 1px solid rgba(167,139,250,0.2);
+  border-left: 3px solid var(--accent2);
+  border-radius: 0 8px 8px 0;
+  padding: 16px 20px;
+  margin: 16px 0;
+}
+.theorem-box .def-label { color: var(--accent2); }
+.theorem-box p { color: var(--text); margin: 0; }
+
+/* FORMULA */
+.formula {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px 20px;
+  margin: 16px 0;
+  overflow-x: auto;
+  text-align: center;
+}
+
+/* TABS (easy/medium/hard) */
+.tabs-container { margin: 24px 0; }
+.tabs-header {
+  display: flex;
+  gap: 4px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 20px;
+}
+.tab-btn {
+  padding: 8px 16px;
+  border: none;
+  background: transparent;
+  color: var(--text3);
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  transition: all 0.2s;
+}
+.tab-btn:hover { color: var(--text2); }
+.tab-btn.easy.active { color: var(--green); border-bottom-color: var(--green); }
+.tab-btn.medium.active { color: var(--gold); border-bottom-color: var(--gold); }
+.tab-btn.hard.active { color: var(--red); border-bottom-color: var(--red); }
+.tab-btn.eng.active { color: var(--accent3); border-bottom-color: var(--accent3); }
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+
+/* EXERCISE */
+.exercise {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px 22px;
+  margin-bottom: 14px;
+}
+.exercise-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.ex-badge {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 20px;
+}
+.ex-badge.easy { background: rgba(16,185,129,0.12); color: var(--green); }
+.ex-badge.medium { background: rgba(245,158,11,0.12); color: var(--gold); }
+.ex-badge.hard { background: rgba(248,113,113,0.12); color: var(--red); }
+.ex-badge.eng { background: rgba(56,189,248,0.12); color: var(--accent3); }
+.ex-num { font-family: var(--mono); font-size: 12px; color: var(--text3); }
+.exercise p { color: var(--text2); margin: 0 0 8px; }
+.exercise p:last-child { margin-bottom: 0; }
+
+/* SOLUTION (collapsible) */
+.sol-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 6px 14px;
+  color: var(--text3);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  font-family: var(--sans);
+  transition: all 0.2s;
+}
+.sol-toggle:hover { border-color: var(--border2); color: var(--text2); }
+.sol-toggle svg { transition: transform 0.2s; width: 14px; height: 14px; }
+.sol-toggle.open svg { transform: rotate(90deg); }
+.solution {
+  display: none;
+  background: rgba(99,120,255,0.04);
+  border: 1px solid var(--border);
+  border-top: none;
+  border-radius: 0 0 8px 8px;
+  padding: 14px 18px;
+  margin-top: 0;
+}
+.solution.open { display: block; }
+.solution p { color: var(--text2); margin-bottom: 8px; font-size: 14px; }
+.solution p:last-child { margin-bottom: 0; }
+.solution .step {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.solution .step-num {
+  min-width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: rgba(99,120,255,0.15);
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+/* EXAMPLE SOLVED */
+.example-solved {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px 22px;
+  margin: 20px 0;
+}
+.example-solved .ex-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 10px;
+}
+.example-solved .step { display: flex; gap: 12px; margin-bottom: 10px; }
+.example-solved .step-num {
+  min-width: 24px; height: 24px; border-radius: 50%;
+  background: rgba(245,158,11,0.15); color: var(--gold);
+  font-size: 11px; font-weight: 600;
+  display: flex; align-items: center; justify-content: center;
+  margin-top: 2px; flex-shrink: 0;
+}
+.example-solved .step p { color: var(--text2); margin: 0; }
+
+/* MATRIX DISPLAY */
+.matrix-grid {
+  display: inline-grid;
+  gap: 4px;
+  vertical-align: middle;
+  margin: 4px 8px;
+}
+code {
+  font-family: var(--mono);
+  font-size: 13px;
+  background: rgba(99,120,255,0.08);
+  border: 1px solid rgba(99,120,255,0.15);
+  padding: 1px 6px;
+  border-radius: 4px;
+  color: var(--accent2);
+}
+pre {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px;
+  overflow-x: auto;
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--text2);
+  line-height: 1.6;
+  margin: 12px 0;
+}
+
+/* APP CONTEXT BOX */
+.app-box {
+  background: rgba(56,189,248,0.05);
+  border: 1px solid rgba(56,189,248,0.2);
+  border-radius: 8px;
+  padding: 14px 18px;
+  margin: 16px 0;
+}
+.app-box .app-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent3);
+  margin-bottom: 6px;
+}
+.app-box p { color: var(--text2); margin: 0; font-size: 14px; }
+
+/* PROGRESS BAR */
+.progress-bar { height: 2px; background: var(--border); border-radius: 1px; margin: 8px 0; }
+.progress-fill { height: 100%; border-radius: 1px; background: linear-gradient(90deg, var(--accent), var(--accent2)); }
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .sidebar { display: none; }
+  .main { padding: 24px 16px 60px; }
+  .hero-stats { gap: 20px; }
+}
+
+/* FLOATING TOC */
+#toc-float {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px;
+  z-index: 100;
+  display: none;
+}
+@media (max-width: 768px) { #toc-float { display: block; } }
+#toc-toggle {
+  background: var(--accent);
+  border: none;
+  border-radius: 8px;
+  color: white;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 12px;
+  cursor: pointer;
+  font-family: var(--sans);
+}
+
+/* CHIP ROW */
+.chip-row { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0; }
+.chip {
+  font-size: 11px;
+  font-weight: 500;
+  padding: 3px 10px;
+  border-radius: 20px;
+  border: 1px solid var(--border2);
+  color: var(--text3);
+}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-badge">Cours Universitaire · Niveau 0 → Avancé</div>
+  <h1>Algèbre Linéaire</h1>
+  <p>Maîtrise complète — de l'introduction aux vecteurs jusqu'aux applications en IA, vision 3D et science des données. Conçu pour les ingénieurs et informaticiens.</p>
+  <div class="hero-stats">
+    <div class="hero-stat"><div class="num">10</div><div class="label">Modules</div></div>
+    <div class="hero-stat"><div class="num">80+</div><div class="label">Exercices</div></div>
+    <div class="hero-stat"><div class="num">30+</div><div class="label">Exemples résolus</div></div>
+    <div class="hero-stat"><div class="num">∞</div><div class="label">Applications réelles</div></div>
+  </div>
+</div>
+
+<div class="layout">
+
+<!-- SIDEBAR -->
+<nav class="sidebar">
+  <div class="sidebar-title">Programme</div>
+  <div class="nav-module">
+    <a href="#m1" class="nav-module-header"><span class="nav-num">01</span>Introduction & Vecteurs</a>
+    <a href="#m2" class="nav-module-header"><span class="nav-num">02</span>Opérations sur vecteurs</a>
+    <a href="#m3" class="nav-module-header"><span class="nav-num">03</span>Matrices</a>
+    <a href="#m4" class="nav-module-header"><span class="nav-num">04</span>Systèmes linéaires</a>
+    <a href="#m5" class="nav-module-header"><span class="nav-num">05</span>Déterminants</a>
+    <a href="#m6" class="nav-module-header"><span class="nav-num">06</span>Espaces vectoriels</a>
+    <a href="#m7" class="nav-module-header"><span class="nav-num">07</span>Bases & Dimension</a>
+    <a href="#m8" class="nav-module-header"><span class="nav-num">08</span>Transformations linéaires</a>
+    <a href="#m9" class="nav-module-header"><span class="nav-num">09</span>Valeurs & vecteurs propres</a>
+    <a href="#m10" class="nav-module-header"><span class="nav-num">10</span>Applications modernes</a>
+  </div>
+</nav>
+
+<!-- MAIN CONTENT -->
+<main class="main">
+
+<!-- ============ MODULE 1 ============ -->
+<section class="module" id="m1">
+  <div class="module-header">
+    <span class="module-num">MODULE 01</span>
+    <div>
+      <div class="module-title">Introduction — Scalaires & Vecteurs</div>
+      <div class="module-subtitle">Les objets fondamentaux de toute l'algèbre linéaire</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h3>Théorie</h3>
+    <div class="def-box">
+      <div class="def-label">Scalaire</div>
+      <p>Un scalaire est un nombre réel ordinaire \(\alpha \in \mathbb{R}\). Exemples : \(3,\; -7.5,\; \pi\).</p>
+    </div>
+    <div class="def-box">
+      <div class="def-label">Vecteur</div>
+      <p>Un vecteur \(\mathbf{v} \in \mathbb{R}^n\) est une liste ordonnée de \(n\) scalaires :</p>
+    </div>
+    <div class="formula">
+      \[\mathbf{v} = \begin{pmatrix} v_1 \\ v_2 \\ \vdots \\ v_n \end{pmatrix} \in \mathbb{R}^n\]
+    </div>
+    <div class="app-box">
+      <div class="app-label">🎮 Application — Informatique / IA</div>
+      <p>Un pixel RGB est un vecteur dans \(\mathbb{R}^3\) : \(\begin{pmatrix}255\\0\\0\end{pmatrix}\) = rouge pur. Un utilisateur Netflix noté sur 1000 films est un vecteur dans \(\mathbb{R}^{1000}\). La position d'un objet 3D est dans \(\mathbb{R}^3\).</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <h3>Exemple résolu</h3>
+    <div class="example-solved">
+      <div class="ex-label">⬡ Exemple 1.1 — Identifier et interpréter des vecteurs</div>
+      <p style="color:var(--text2);margin-bottom:12px;"><strong style="color:var(--text)">Problème :</strong> Soit \(\mathbf{a} = \begin{pmatrix}-2\\5\end{pmatrix}\) et \(\mathbf{b} = \begin{pmatrix}1\\0\\-3\end{pmatrix}\). Identifie l'espace et décris chaque vecteur.</p>
+      <div class="step"><div class="step-num">1</div><p>\(\mathbf{a} \in \mathbb{R}^2\) — 2 composantes. Géométriquement : flèche allant 2 unités à gauche et 5 vers le haut.</p></div>
+      <div class="step"><div class="step-num">2</div><p>\(\mathbf{b} \in \mathbb{R}^3\) — 3 composantes. Se déplace de 1 en x, 0 en y (pas de mouvement vertical), -3 en z.</p></div>
+      <div class="step"><div class="step-num">3</div><p>Le zéro dans \(b_2 = 0\) signifie que \(\mathbf{b}\) est dans le plan \(xz\) de l'espace 3D.</p></div>
+    </div>
+  </div>
+
+  <div class="tabs-container">
+    <div class="tabs-header">
+      <button class="tab-btn easy active" onclick="switchTab(this,'m1','easy')">✦ Facile</button>
+      <button class="tab-btn medium" onclick="switchTab(this,'m1','medium')">◈ Intermédiaire</button>
+      <button class="tab-btn hard" onclick="switchTab(this,'m1','hard')">⬡ Difficile</button>
+      <button class="tab-btn eng" onclick="switchTab(this,'m1','eng')">⚙ Ingénierie</button>
+    </div>
+
+    <div class="tab-content m1 active" data-level="easy">
+      <div class="exercise">
+        <div class="exercise-header"><span class="ex-badge easy">Facile</span><span class="ex-num">1.1</span></div>
+        <p>Écris le vecteur de position d'un point \(P(3, -2, 5)\) dans \(\mathbb{R}^3\) en notation colonne. Quelle est sa dimension ?</p>
+        <button class="sol-toggle" onclick="toggleSol(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg> Voir la solution</button>
+        <div class="solution"><p>\(\mathbf{p} = \begin{pmatrix}3\\-2\\5\end{pmatrix} \in \mathbb{R}^3\). Dimension = 3. C'est un vecteur de l'espace tridimensionnel.</p></div>
+      </div>
+      <div class="exercise">
+        <div class="exercise-header"><span class="ex-badge easy">Facile</span><span class="ex-num">1.2</span></div>
+        <p>Parmi ces objets, lesquels sont des vecteurs ? (a) 42 (b) \(\begin{pmatrix}1\\2\end{pmatrix}\) (c) \(\begin{pmatrix}0\\0\\0\end{pmatrix}\) (d) \(\pi\) (e) \(\begin{pmatrix}-1\\4\\2\\7\end{pmatrix}\)</p>
+        <button class="sol-toggle" onclick="toggleSol(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg> Voir la solution</button>
+        <div class="solution"><p>Vecteurs : (b) \(\in \mathbb{R}^2\), (c) \(\in \mathbb{R}^3\) (vecteur nul), (e) \(\in \mathbb{R}^4\). Scalaires : (a) et (d).</p></div>
+      </div>
+      <div class="exercise">
+        <div class="exercise-header"><span class="ex-badge easy">Facile</span><span class="ex-num">1.3</span></div>
+        <p>Un thermomètre donne la température de 5 villes à midi : Montréal \(-8°C\), Québec \(-12°C\), Toronto \(-2°C\), Vancouver \(7°C\), Ottawa \(-5°C\). Modélise ces données comme un vecteur.</p>
+        <button class="sol-toggle" onclick="toggleSol(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg> Voir la solution</button>
+        <div class="solution"><p>\(\mathbf{t} = \begin{pmatrix}-8\\-12\\-2\\7\\-5\end{pmatrix} \in \mathbb{R}^5\). Chaque composante est la température d'une ville.</p></div>
+      </div>
+    </div>
+
+    <div class="tab-content m1" data-level="medium">
+      <div class="exercise">
+        <div class="exercise-header"><span class="ex-badge medium">Intermédiaire</span><span class="ex-num">1.4</span></div>
+        <p>Un vecteur \(\mathbf{v} \in \mathbb{R}^4\) représente les notes d'un étudiant en 4 cours : Math 88, Physique 72, Chimie 91, Info 95. (a) Écris \(\mathbf{v}\). (b) Quelle dimension représente la note en Physique ? (c) Si on ajoute un 5e cours de Bio avec note 80, dans quel espace est le nouveau vecteur ?</p>
+        <button class="sol-toggle" onclick="toggleSol(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg> Voir la solution</button>
+        <div class="solution">
+          <div class="step"><div class="step-num">a</div><p>\(\mathbf{v} = \begin{pmatrix}88\\72\\91\\95\end{pmatrix} \in \mathbb{R}^4\)</p></div>
+          <div class="step"><div class="step-num">b</div><p>La note en Physique est la 2e composante : \(v_2 = 72\).</p></div>
+          <div class="step"><div class="step-num">c</div><p>Nouveau vecteur \(\mathbf{v}' = \begin{pmatrix}88\\72\\91\\95\\80\end{pmatrix} \in \mathbb{R}^5\). On change d'espace !</p></div>
+        </div>
+      </div>
+      <div class="exercise">
+        <div class="exercise-header"><span class="ex-badge medium">Intermédiaire</span><span class="ex-num">1.5</span></div>
+        <p>Explique pourquoi \(\begin{pmatrix}3\\2\end{pmatrix}\) et \(\begin{pmatrix}2\\3\end{pmatrix}\) sont des vecteurs <strong>différents</strong> bien qu'ils aient les mêmes composantes.</p>
+        <button class="sol-toggle" onclick="toggleSol(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg> Voir la solution</button>
+        <div class="solution"><p>Un vecteur est une <em>liste ordonnée</em>. L'ordre des composantes compte. \(\begin{pmatrix}3\\2\end{pmatrix}\) pointe vers (3,2) — 3 unités à droite, 2 en haut. \(\begin{pmatrix}2\\3\end{pmatrix}\) pointe vers (2,3). Deux directions différentes dans le plan.</p></div>
+      </div>
+    </div>
+
+    <div class="tab-content m1" data-level="hard">
+      <div class="exercise">
+        <div class="exercise-header"><span class="ex-badge hard">Difficile</span><span class="ex-num">1.6</span></div>
+        <p>Dis si chaque ensemble est un vecteur valide dans \(\mathbb{R}^n\) pour un certain \(n\), ou non. Justifie. (a) Un polynôme \(2x^2 + 3x - 1\). (b) Une liste infinie \((1, \frac{1}{2}, \frac{1}{4}, \frac{1}{8}, \ldots)\). (c) Une fonction \(f(x) = \sin(x)\).</p>
+        <button class="sol-toggle" onclick="toggleSol(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg> Voir la solution</button>
+        <div class="solution">
+          <div class="step"><div class="step-num">a</div><p>Oui ! On peut représenter \(2x^2 + 3x - 1\) comme \(\begin{pmatrix}-1\\3\\2\end{pmatrix} \in \mathbb{R}^3\) (coefficients). Cette idée est fondamentale : l'espace des polynômes de degré \(\leq 2\) est isomorphe à \(\mathbb{R}^3\).</p></div>
+          <div class="step"><div class="step-num">b</div><p>Non dans \(\mathbb{R}^n\) (dimension finie). C'est un vecteur dans \(\ell^2\) — espace de suites de carré sommable. Hors du programme, mais valide dans un espace vectoriel de dimension infinie.</p></div>
+          <div class="step"><div class="step-num">c</div><p>Hors \(\mathbb{R}^n\), mais les fonctions continues forment un espace vectoriel \(C([a,b])\) de dimension infinie. En pratique, on la discrétise en un vecteur de valeurs sur \(N\) points.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-content m1" data-level="eng">
+      <div class="exercise">
+        <div class="exercise-header"><span class="ex-badge eng">Ingénierie</span><span class="ex-num">1.E1</span></div>
+        <p><strong>Circuit électrique :</strong> Un circuit a 4 nœuds avec des tensions \(V_1 = 12V,\; V_2 = 5V,\; V_3 = -3V,\; V_4 = 0V\). Modélise le vecteur d'état \(\mathbf{V}\). Que signifie \(V_4 = 0\) géométriquement dans \(\mathbb{R}^4\) ?</p>
+        <button class="sol-toggle" onclick="toggleSol(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg> Voir la solution</button>
+        <div class="solution">
+          <div class="step"><div class="step-num">1</div><p>\(\mathbf{V} = \begin{pmatrix}12\\5\\-3\\0\end{pmatrix} \in \mathbb{R}^4\). Chaque composante est la tension à un nœud (par rapport à la masse).</p></div>
+          <div class="step"><div class="step-num">2</div><p>\(V_4 = 0\) signifie que le nœud 4 est la référence de masse (terre). Dans \(\mathbb{R}^4\), le vecteur vit dans le sous-espace \(\{v_4 = 0\}\), c'est-à-dire un hyperplan de dimension 3.</p></div>
+        </div>
+      </div>
+      <div class="exercise">
+        <div class="exercise-header"><span class="ex-badge eng">Ingénierie</span><span class="ex-num">1.E2</span></div>
+        <p><strong>Signal numérique :</strong> Un signal audio échantillonné à 44 100 Hz pendant 1 seconde produit 44 100 mesures d'amplitude. Dans quel espace vectoriel vit ce signal ? Si on réduit à 1/10e de seconde pour une note musicale, quelle est la nouvelle dimension ?</p>
+        <button class="sol-toggle" onclick="toggleSol(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg> Voir la solution</button>
+        <div class="solution">
+          <div class="step"><div class="step-num">1</div><p>Signal complet : \(\mathbf{s} \in \mathbb{R}^{44100}\). Chaque composante \(s_i\) est l'amplitude à l'instant \(t_i = i/44100\) secondes.</p></div>
+          <div class="step"><div class="step-num">2</div><p>Pour 1/10e de seconde : \(44100 \times 0.1 = 4410\) échantillons. \(\mathbf{s'} \in \mathbb{R}^{4410}\). C'est la représentation en temps discret utilisée dans tout traitement de signal (DSP).</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MODULE 2 ============ -->
+<section class="module" id="m2">
+  <div class="module-header">
+    <span class="module-num">MODULE 02</span>
+    <div>
+      <div class="module-title">Opérations sur les Vecteurs</div>
+      <div class="module-subtitle">Addition, soustraction, norme, distance et produit scalaire</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h3>Théorie</h3>
+    <div class="def-box">
+      <div class="def-label">Addition & Soustraction</div>
+      <p>\(\mathbf{u} + \mathbf{v} = \begin{pmatrix}u_1+v_1\\\vdots\\u_n+v_n\end{pmatrix}\) — composante par composante. Même dimension obligatoire.</p>
+    </div>
+    <div class="def-box">
+      <div class="def-label">Multiplication scalaire</div>
+      <p>\(\alpha\,\mathbf{v} = \begin{pmatrix}\alpha v_1\\\vdots\\\alpha v_n\end{pmatrix}\) — chaque composante est multipliée par \(\alpha\).</p>
+    </div>
+    <div class="def-box">
+      <div class="def-label">Norme euclidienne</div>
+      <p>\(\|\mathbf{v}\| = \sqrt{v_1^2 + v_2^2 + \cdots + v_n^2} = \sqrt{\mathbf{v}^\top \mathbf{v}}\)</p>
+    </div>
+    <div class="def-box">
+      <div class="def-label">Produit scalaire (dot product)</div>
+      <p>\(\mathbf{u} \cdot \mathbf{v} = \mathbf{u}^\top\mathbf{v} = \sum_{i=1}^n u_i v_i = \|\mathbf{u}\|\|\mathbf{v}\|\cos\theta\)</p>
+    </div>
+    <div class="theorem-box">
+      <div class="def-label">Propriété clé — Orthogonalité</div>
+      <p>Deux vecteurs sont <strong>orthogonaux</strong> (perpendiculaires) si et seulement si \(\mathbf{u} \cdot \mathbf{v} = 0\).</p>
+    </div>
+    <div class="app-box">
+      <div class="app-label">🤖 Application — Réseaux de neurones</div>
+      <p>Chaque neurone calcule \(\mathbf{w}^\top \mathbf{x} + b\) — un produit scalaire entre les poids \(\mathbf{w}\) et l'entrée \(\mathbf{x}\). La recommandation Netflix mesure la similarité cosinus : \(\cos\theta = \frac{\mathbf{u}\cdot\mathbf{v}}{\|\mathbf{u}\|\|\mathbf{v}\|}\).</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <h3>Exemples résolus</h3>
+    <div class="example-solved">
+      <div class="ex-label">⬡ Exemple 2.1 — Produit scalaire et angle</div>
+      <p style="color:var(--text2);margin-bottom:12px;"><strong style="color:var(--text)">Problème :</strong> Soient \(\mathbf{u} = \begin{pmatrix}3\\4\end{pmatrix}\) et \(\mathbf{v} = \begin{pmatrix}1\\-2\end{pmatrix}\). Calcule \(\mathbf{u}\cdot\mathbf{v}\), \(\|\mathbf{u}\|\), \(\|\mathbf{v}\|\) et l'angle entre eux.</p>
+      <div class="step"><div class="step-num">1</div><p>\(\mathbf{u}\cdot\mathbf{v} = 3(1) + 4(-2) = 3 - 8 = -5\)</p></div>
+      <div class="step"><div class="step-num">2</div><p>\(\|\mathbf{u}\| = \sqrt{9+16} = \sqrt{25} = 5\)</p></div>
+      <div class="step"><div class="step-num">3</div><p>\(\|\mathbf{v}\| = \sqrt{1+4} = \sqrt{5}\)</p></div>
+      <div class="step"><div class="step-num">4</div><p>\(\cos\theta = \frac{-5}{5\sqrt{5}} = \frac{-1}{\sqrt{5}} \approx -0.447 \Rightarrow \theta \approx 116.6°\). Les vecteurs forment un angle obtus (produit scalaire négatif).</p></div>
+    </div>
+  </div>
+
+  <div class="tabs-container">
+    <div class="tabs-header">
+      <button class="tab-btn easy active" onclick="switchTab(this,'m2','easy')">✦ Facile</button>
+      <button class="tab-btn medium" onclick="switchTab(this,'m2','medium')">◈ Intermédiaire</button>
+      <button class="tab-btn hard" onclick="switchTab(this,'m2','hard')">⬡ Difficile</button>
+      <button class="tab-btn eng" onclick="switchTab(this,'m2','eng')">⚙ Ingénierie</button>
+    </div>
+
+    <div class="tab-content m2 active" data-level="easy">
+      <div class="exercise">
+        <div class="exercise-header"><span class="ex-badge easy">Facile</span><span class="ex-num">2.1</span></div>
+        <p>Soit \(\mathbf{a} = \begin{pmatrix}2\\-1\\3\end{pmatrix}\) et \(\mathbf{b} = \begin{pmatrix}-1\\4\\0\end{pmatrix}\). Calcule \(\mathbf{a}+\mathbf{b}\), \(\mathbf{a}-\mathbf{b}\), et \(3\mathbf{a}\).</p>
+        <button class="sol-toggle" onclick="toggleSol(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg> Voir la solution</button>
+        <div class="solution">
+          <p>\(\mathbf{a}+\mathbf{b} = \begin{pmatrix}1\\3\\3\end{pmatrix}\), \quad \mathbf{a}-\mathbf{b} = \begin{pmatrix}3\\-5\\3\end{pmatrix}\), \quad 3\mathbf{a} = \begin{pmatrix}6\\-3\\9\end{pmatrix}\)</p>
+        </div>
+      </div>
+      <div class="exercise">
+        <div class="exercise-header"><span class="ex-badge easy">Facile</span><span class="ex-num">2.2</span></div>
+        <p>Calcule la norme de \(\mathbf{v} = \begin{pmatrix}3\\4\end{pmatrix}\). Puis normalise \(\mathbf{v}\) (vecteur unitaire \(\hat{\mathbf{v}}\)).</p>
+        <button class="sol-toggle" onclick="toggleSol(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg> Voir la solution</button>
+        <div class="solution">
+          <div class="step"><div class="step-num">1</div><p>\(\|\mathbf{v}\| = \sqrt{9+16} = 5\)</p></div>
+          <div class="step"><div class="step-num">2</div><p>\(\hat{\mathbf{v}} = \frac{\mathbf{v}}{\|\mathbf{v}\|} = \frac{1}{5}\begin{pmatrix}3\\4\end{pmatrix} = \begin{pmatrix}0.6\\0.8\end{pmatrix}\). Vérif : \(\|\hat{\mathbf{v}}\| = \sqrt{0.36+0.64} = 1\). ✓</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-content m2" data-level="medium">
+      <div class="exercise">
+        <div class="exercise-header"><span class="ex-badge medium">Intermédiaire</span><span class="ex-num">2.3</span></div>
+        <p>Montre que \(\mathbf{u} = \begin{pmatrix}2\\-1\\3\end{pmatrix}\) et \(\mathbf{v} = \begin{pmatrix}1\\7\\1\end{pmatrix}\) sont orthogonaux. Que signifie géométriquement leur produit scalaire nul ?</p>
+        <button class="sol-toggle" onclick="toggleSol(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg> Voir la solution</button>
+        <div class="solution">
+          <p>\(\mathbf{u}\cdot\mathbf{v} = 2(1)+(-1)(7)+3(1) = 2-7+3 = 0\). ✓ Les vecteurs sont perpendiculaires dans \(\mathbb{R}^3\) — l'angle entre eux est exactement 90°. En ML, deux features orthogonales sont totalement non-corrélées.</p>
+        </div>
+      </div>
+      <div class="exercise">
+        <div class="exercise-header"><span class="ex-badge medium">Intermédiaire</span><span class="ex-num">2.4</span></div>
+        <p>Calcule la distance euclidienne entre les points \(P = (1,2,3)\) et \(Q = (4,-1,7)\). Relie ça à la norme.</p>
+        <button class="sol-toggle" onclick="toggleSol(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg> Voir la solution</button>
+        <div class="solution">
+          <p>\(d(P,Q) = \|\mathbf{q}-\mathbf{p}\| = \left\|\begin{pmatrix}3\\-3\\4\end{pmatrix}\right\| = \sqrt{9+9+16} = \sqrt{34} \approx 5.83\)</p>
+          <p>La distance entre deux points = la norme du vecteur différence. Fondamental en classification (k-NN).</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-content m2" data-level="hard">
+      <div class="exercise">
+        <div class="exercise-header"><span class="ex-badge hard">Difficile</span><span class="ex-num">2.5</span></div>
+        <p>Prouve l'inégalité de Cauchy-Schwarz : \(|\mathbf{u}\cdot\mathbf{v}| \leq \|\mathbf{u}\|\|\mathbf{v}\|\). Indication : considère \(\|t\mathbf{u}+\mathbf{v}\|^2 \geq 0\) pour tout \(t \in \mathbb{R}\).</p>
+        <button class="sol-toggle" onclick="toggleSol(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg> Voir la solution</button>
+        <div class="solution">
+          <div class="step"><div class="step-num">1</div><p>\(\|t\mathbf{u}+\mathbf{v}\|^2 = t^2\|\mathbf{u}\|^2 + 2t(\mathbf{u}\cdot\mathbf{v}) + \|\mathbf{v}\|^2 \geq 0\)</p></div>
+          <div class="step"><div class="step-num">2</div><p>C'est un polynôme en \(t\) toujours non négatif. Son discriminant doit être \(\leq 0\) : \(\Delta = 4(\mathbf{u}\cdot\mathbf{v})^2 - 4\|\mathbf{u}\|^2\|\mathbf{v}\|^2 \leq 0\)</p></div>
+          <div class="step"><div class="step-num">3</div><p>Donc \((\mathbf{u}\cdot\mathbf{v})^2 \leq \|\mathbf{u}\|^2\|\mathbf{v}\|^2 \Rightarrow |\mathbf{u}\cdot\mathbf{v}| \leq \|\mathbf{u}\|\|\mathbf{v}\|\). ∎</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-content m2" data-level="eng">
+      <div class="exercise">
+        <div class="exercise-header"><span class="ex-badge eng">Ingénierie</span><span class="ex-num">2.E1</span></div>
+        <p><strong>Recommandation IA :</strong> Deux utilisateurs ont noté 5 films (sur 5). Utilisateur A : \(\mathbf{a}=(5,4,1,2,3)\), Utilisateur B : \(\mathbf{b}=(4,5,2,1,3)\). Calcule la similarité cosinus. Interprète le résultat pour un système de recommandation.</p>
+        <button class="sol-toggle" onclick="toggleSol(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg> Voir la solution</button>
+        <div class="solution">
+          <div class="step"><div class="step-num">1</div><p>\(\mathbf{a}\cdot\mathbf{b} = 20+20+2+2+9 = 53\)</p></div>
+          <div class="step"><div class="step-num">2</div><p>\(\|\mathbf{a}\| = \sqrt{25+16+1+4+9} = \sqrt{55}\), \quad \|\mathbf{b}\| = \sqrt{16+25+4+1+9} = \sqrt{55}\)</p></div>
+          <div class="step"><div class="step-num">3</div><p>\(\cos\theta = \frac{53}{55} \approx 0.964\). Très proche de 1 → les utilisateurs ont des goûts très similaires. Le système leur recommanderait les mêmes films.</p></div>
+        </div>
+      </div>
+      <div class="exercise">
+        <div class="exercise-header"><span class="ex-badge eng">Ingénierie</span><span class="ex-num">2.E2</span></div>
+        <p><strong>Physique — Travail mécanique :</strong> Une force \(\mathbf{F} = \begin{pmatrix}3\\-2\\5\end{pmatrix}\) N déplace un objet de \(\mathbf{d} = \begin{pmatrix}4\\3\\1\end{pmatrix}\) m. Calcule le travail \(W = \mathbf{F}\cdot\mathbf{d}\) en joules. Que signifie un travail négatif ?</p>
+        <button class="sol-toggle" onclick="toggleSol(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg> Voir la solution</button>
+        <div class="solution">
+          <p>\(W = 3(4)+(-2)(3)+5(1) = 12-6+5 = 11\) J. Un travail positif → la force aide au déplacement. Travail négatif → la force s'oppose au déplacement (ex. frottement). Travail nul → force perpendiculaire au déplacement.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MODULE 3 ============ -->
+<section class="module" id="m3">
+  <div class="module-header">
+    <span class="module-num">MODULE 03</span>
+    <div>
+      <div class="module-title">Matrices</div>
+      <div class="module-subtitle">Définition, types, opérations, transposée et inverse</div>
+    </div>
+  </div>
+  <div class="section">
+    <h3>Théorie</h3>
+    <div class="def-box">
+      <div class="def-label">Matrice</div>
+      <p>Une matrice \(A \in \mathbb{R}^{m\times n}\) est un tableau rectangulaire de \(m\) lignes et \(n\) colonnes. L'élément \(a_{ij}\) est à la ligne \(i\), colonne \(j\).</p>
+    </div>
+    <div class="formula">
+      \[A = \begin{pmatrix}a_{11}&a_{12}&\cdots&a_{1n}\\a_{21}&a_{22}&\cdots&a_{2n}\\\vdots&\vdots&\ddots&\vdots\\a_{m1}&a_{m2}&\cdots&a_{mn}\end{pmatrix}\]
+    </div>
+    <div class="def-box">
+      <div class="def-label">Multiplication matricielle</div>
+      <p>Si \(A \in \mathbb{R}^{m\times k}\) et \(B \in \mathbb{R}^{k\times n}\), alors \(C = AB \in \mathbb{R}^{m\times n}\) avec \(c_{ij} = \sum_{l=1}^k a_{il}b_{lj}\).</p>
+    </div>
+    <div class="theorem-box">
+      <div class="def-label">Types importants</div>
+      <p><strong>Identité :</strong> \(I_n\) avec 1 sur la diagonale, 0 ailleurs. \(AI = IA = A\).<br>
+      <strong>Transposée :</strong> \((A^\top)_{ij} = a_{ji}\) — on échange lignes et colonnes.<br>
+      <strong>Inverse :</strong> \(A^{-1}\) telle que \(AA^{-1} = A^{-1}A = I\) (existe si \(\det(A) \neq 0\)).</p>
+    </div>
+    <div class="app-box">
+      <div class="app-label">🧠 Application — Deep Learning</div>
+      <p>Une couche dense d'un réseau de neurones calcule \(\mathbf{y} = A\mathbf{x} + \mathbf{b}\) — une multiplication matrice-vecteur. GPT-4 a des matrices de poids de dimensions 12288×12288. La rétropropagation utilise la transposée : \(\frac{\partial L}{\partial \mathbf{x}} = A^\top \frac{\partial L}{\partial \mathbf{y}}\).</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <h3>Exemple résolu</h3>
+    <div class="example-solved">
+      <div class="ex-label">⬡ Exemple 3.1 — Multiplication de matrices</div>
+      <p style="color:var(--text2);margin-bottom:12px;"><strong style="color:var(--text)">Problème :</strong> Calcule \(AB\) avec \(A = \begin{pmatrix}1&2\\3&4\end{pmatrix}\) et \(B = \begin{pmatrix}5&6\\7&8\end{pmatrix}\).</p>
+      <div class="step"><div class="step-num">1</div><p>Vérif dimensions : \(A \in \mathbb{R}^{2\times 2}\), \(B \in \mathbb{R}^{2\times 2}\) → \(AB \in \mathbb{R}^{2\times 2}\). ✓</p></div>
+      <div class="step"><div class="step-num">2</div><p>\(c_{11} = 1(5)+2(7) = 5+14 = 19\), \quad c_{12} = 1(6)+2(8) = 6+16 = 22\)</p></div>
+      <div class="step"><div class="step-num">3</div><p>\(c_{21} = 3(5)+4(7) = 15+28 = 43\), \quad c_{22} = 3(6)+4(8) = 18+32 = 50\)</p></div>
+      <div class="step"><div class="step-num">4</div><p>\(AB = \begin{pmatrix}19&22\\43&50\end{pmatrix}\). Attention : en général \(AB \neq BA\) !</p></div>
+    </div>
+  </div>
+
+  <div class="tabs-container">
+    <div class="tabs-header">
+      <button class="tab-btn easy active" onclick="switchTab(this,'m3','easy')">✦ Facile</button>
+      <button class="tab-btn medium" onclick="switchTab(this,'m3','medium')">◈ Intermédiaire</button>
+      <button class="tab-btn hard" onclick="switchTab(this,'m3','hard')">⬡ Difficile</button>
+      <button class="tab-btn eng" onclick="switchTab(this,'m3','eng')">⚙ Ingénierie</button>
+    </div>
+
+    <div class="tab-content m3 active" data-level="easy">
+      <div class="exercise">
+        <div class="exercise-header"><span class="ex-badge easy">Facile</span><span class="ex-num">3.1</span></div>
+        <p>Soit \(A = \begin{pmatrix}2&-1&3\\0&5&-2\end{pmatrix}\). (a) Quelle est la taille de \(A\) ? (b) Quelle est la valeur de \(a_{12}\) ? (c) Calcule \(A^\top\).</p>
+        <button class="sol-toggle" onclick="toggleSol(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg> Voir la solution</button>
+        <div class="solution">
+          <div class="step"><div class="step-num">a</div><p>\(2 \times 3\) (2 lignes, 3 colonnes)</p></div>
+          <div class="step"><div class="step-num">b</div><p>\(a_{12} = -1\) (ligne 1, colonne 2)</p></div>
+          <div class="step"><div class="step-num">c</div><p>\(A^\top = \begin{pmatrix}2&0\\-1&5\\3&-2\end{pmatrix} \in \mathbb{R}^{3\times 2}\)</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-content m3" data-level="medium">
+      <div class="exercise">
+        <div class="exercise-header"><span class="ex-badge medium">Intermédiaire</span><span class="ex-num">3.2</span></div>
+        <p>Calcule l'inverse de \(A = \begin{pmatrix}3&1\\5&2\end{pmatrix}\) en utilisant la formule pour les matrices \(2\times 2\) : \(A^{-1} = \frac{1}{\det A}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}\). Vérifie que \(AA^{-1} = I\).</p>
+        <button class="sol-toggle" onclick="toggleSol(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg> Voir la solution</button>
+        <div class="solution">
+          <div class="step"><div class="step-num">1</div><p>\(\det A = 3(2) - 1(5) = 6-5 = 1\)</p></div>
+          <div class="step"><div class="step-num">2</div><p>\(A^{-1} = \frac{1}{1}\begin{pmatrix}2&-1\\-5&3\end{pmatrix} = \begin{pmatrix}2&-1\\-5&3\end{pmatrix}\)</p></div>
+          <div class="step"><div class="step-num">3</div><p>Vérif : \(AA^{-1} = \begin{pmatrix}3(2)+1(-5)&3(-1)+1(3)\\5(2)+2(-5)&5(-1)+2(3)\end{pmatrix} = \begin{pmatrix}1&0\\0&1\end{pmatrix} = I\) ✓</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-content m3" data-level="hard">
+      <div class="exercise">
+        <div class="exercise-header"><span class="ex-badge hard">Difficile</span><span class="ex-num">3.3</span></div>
+        <p>Prouve que si \(A\) et \(B\) sont inversibles de même taille, alors \((AB)^{-1} = B^{-1}A^{-1}\). Note bien l'ordre inversé !</p>
+        <button class="sol-toggle" onclick="toggleSol(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg> Voir la solution</button>
+        <div class="solution">
+          <div class="step"><div class="step-num">1</div><p>On veut montrer que \((AB)(B^{-1}A^{-1}) = I\).</p></div>
+          <div class="step"><div class="step-num">2</div><p>\((AB)(B^{-1}A^{-1}) = A(BB^{-1})A^{-1} = A \cdot I \cdot A^{-1} = AA^{-1} = I\). ✓</p></div>
+          <div class="step"><div class="step-num">3</div><p>De même \((B^{-1}A^{-1})(AB) = I\). Donc \((AB)^{-1} = B^{-1}A^{-1}\). ∎ (Analogie : pour habiller et déshabiller des gants + manteau, on les retire dans l'ordre inverse.)</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-content m3" data-level="eng">
+      <div class="exercise">
+        <div class="exercise-header"><span class="ex-badge eng">Ingénierie</span><span class="ex-num">3.E1</span></div>
+        <p><strong>Rotation 3D — Jeu vidéo :</strong> La matrice de rotation d'angle \(\theta\) autour de l'axe z est \(R_z(\theta) = \begin{pmatrix}\cos\theta&-\sin\theta&0\\\sin\theta&\cos\theta&0\\0&0&1\end{pmatrix}\). (a) Calcule \(R_z(90°)\). (b) Applique-la au vecteur \(\mathbf{v} = \begin{pmatrix}1\\0\\0\end{pmatrix}\). (c) Que vaut \(R_z(90°)R_z(-90°)\) ? Interprète.</p>
+        <button class="sol-toggle" onclick="toggleSol(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg> Voir la solution</button>
+        <div class="solution">
+          <div class="step"><div class="step-num">a</div><p>\(R_z(90°) = \begin{pmatrix}0&-1&0\\1&0&0\\0&0&1\end{pmatrix}\) (car \(\cos 90°=0\), \(\sin 90°=1\))</p></div>
+          <div class="step"><div class="step-num">b</div><p>\(R_z(90°)\begin{pmatrix}1\\0\\0\end{pmatrix} = \begin{pmatrix}0\\1\\0\end{pmatrix}\). L'axe x tourne vers l'axe y. ✓</p></div>
+          <div class="step"><div class="step-num">c</div><p>\(R_z(90°)R_z(-90°) = I\). Rotation +90° puis -90° revient à l'identité : \(R_z(-90°) = R_z(90°)^{-1}\).</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MODULE 4 ============ -->
+<section class="module" id="m4">
+  <div class="module-header">
+    <span class="module-num">MODULE 04</span>
+    <div>
+      <div class="module-title">Systèmes d'Équations Linéaires</div>
+      <div class="module-subtitle">Gauss, Gauss-Jordan, solutions uniques / infinies / inexistantes</div>
+    </div>
+  </div>
+  <div class="section">
+    <h3>Théorie</h3>
+    <div class="def-box">
+      <div class="def-label">Système linéaire</div>
+      <p>Un système \(A\mathbf{x} = \mathbf{b}\) avec \(A \in \mathbb{R}^{m\times n}\), \(\mathbf{x} \in \mathbb{R}^n\), \(\mathbf{b} \in \mathbb{R}^m\). On le résout en construisant la matrice augmentée \([A|\mathbf{b}]\) et en appliquant des opérations élémentaires sur les lignes.</p>
+    </div>
+    <div class="theorem-box">
+      <div class="def-label">3 Cas possibles</div>
+      <p><strong>Solution unique :</strong> Le système est cohérent, rang complet.<br>
+      <strong>Infinité de solutions :</strong> Variables libres (sous-déterminé).<br>
+      <strong>Pas de solution :</strong> Système incohérent (ligne \(0 = c \neq 0\)).</p>
+    </div>
+    <div class="app-box">
+      <div class="app-label">⚡ Application — Circuits & Réseaux</div>
+      <p>Les lois de Kirchhoff produisent un système \(A\mathbf{I} = \mathbf{V}\) où \(\mathbf{I}\) sont les courants inconnus. Résoudre ce système donne les courants dans chaque branche du circuit.</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <h3>Exemple résolu</h3>
+    <div class="example-solved">
+      <div class="ex-label">⬡ Exemple 4.1 — Élimination de Gauss-Jordan</div>
+      <p style="color:var(--text2);margin-bottom:12px;">Résoudre : \(x_1 + 2x_2 - x_3 = 3\), \(2x_1 + x_2 + x_3 = 7\), \(-x_1 + x_2 + 2x_3 = 1\)</p>
+      <div class="step"><div class="step-num">1</div><p>Matrice augmentée : \(\begin{pmatrix}1&2&-1&|&3\\2&1&1&|&7\\-1&1&2&|&1\end{pmatrix}\)</p></div>
+      <div class="step"><div class="step-num">2</div><p>\(L_2 \leftarrow L_2 - 2L_1\) et \(L_3 \leftarrow L_3 + L_1\) : \(\begin{pmatrix}1&2&-1&|&3\\0&-3&3&|&1\\0&3&1&|&4\end{pmatrix}\)</p></div>
+      <div class="step"><div class="step-num">3</div><p>\(L_3 \leftarrow L_3 + L_2\) : \(\begin{pmatrix}1&2&-1&|&3\\0&-3&3&|&1\\0&0&4&|&5\end{pmatrix}\)</p></div>
+      <div class="step"><div class="step-num">4</div><p>Forme échelon. Remonter : \(x_3 = \frac{5}{4}\), \(x_2 = \frac{1+3(5/4)}{3} \cdot (-1)^{-1}= \frac{1}{12}\)... Solution unique.</p></div>
+    </div>
+  </div>
+
+  <div class="tabs-container">
+    <div class="tabs-header">
+      <button class="tab-btn easy active" onclick="switchTab(this,'m4','easy')">✦ Facile</button>
+      <button class="tab-btn medium" onclick="switchTab(this,'m4','medium')">◈ Intermédiaire</button>
+      <button class="tab-btn hard" onclick="switchTab(this,'m4','hard')">⬡ Difficile</button>
+      <button class="tab-btn eng" onclick="switchTab(this,'m4','eng')">⚙ Ingénierie</button>
+    </div>
+    <div class="tab-content m4 active" data-level="easy">
+      <div class="exercise">
+        <div class="exercise-header"><span class="ex-badge easy">Facile</span><span class="ex-num">4.1</span></div>
+        <p>Résoudre par substitution : \(2x + y = 5\), \(x - 3y = -1\).</p>
+        <button class="sol-toggle" onclick="toggleSol(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg> Voir la solution</button>
+        <div class="solution">
+          <div class="step"><div class="step-num">1</div><p>De L2 : \(x = 3y - 1\). Substituons dans L1 : \(2(3y-1)+y=5 \Rightarrow 7y=7 \Rightarrow y=1\)</p></div>
+          <div class="step"><div class="step-num">2</div><p>\(x = 3(1)-1 = 2\). Solution unique : \((x,y) = (2,1)\).</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="tab-content m4" data-level="medium">
+      <div class="exercise">
+        <div class="exercise-header"><span class="ex-badge medium">Intermédiaire</span><span class="ex-num">4.2</span></div>
+        <p>Résoudre par Gauss : \(x+y+z=6\), \(2x-y+z=3\), \(x+2y-z=3\). Identifier le type de solution.</p>
+        <button class="sol-toggle" onclick="toggleSol(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg> Voir la solution</button>
+        <div class="solution">
+          <div class="step"><div class="step-num">1</div><p>Augmentée : \(\begin{pmatrix}1&1&1&|&6\\2&-1&1&|&3\\1&2&-1&|&3\end{pmatrix}\)</p></div>
+          <div class="step"><div class="step-num">2</div><p>\(L_2-2L_1, L_3-L_1\) : \(\begin{pmatrix}1&1&1&|&6\\0&-3&-1&|&-9\\0&1&-2&|&-3\end{pmatrix}\)</p></div>
+          <div class="step"><div class="step-num">3</div><p>\(L_3 \leftarrow L_3 + \frac{1}{3}L_2\) : \(\begin{pmatrix}1&1&1&|&6\\0&-3&-1&|&-9\\0&0&-7/3&|&-6\end{pmatrix}\)</p></div>
+          <div class="step"><div class="step-num">4</div><p>\(z = \frac{18}{7}\), \(y = \frac{9-z}{3} = \frac{45}{21} = \frac{15}{7}\), \(x = 6-y-z = \frac{16}{7}\). Solution unique.</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="tab-content m4" data-level="hard">
+      <div class="exercise">
+        <div class="exercise-header"><span class="ex-badge hard">Difficile</span><span class="ex-num">4.3</span></div>
+        <p>Analyser selon le paramètre \(k\) : \(x + 2y = 3\), \(2x + ky = 6\). Pour quelles valeurs de \(k\) le système a-t-il (a) une solution unique, (b) une infinité de solutions, (c) aucune solution ?</p>
+        <button class="sol-toggle" onclick="toggleSol(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg> Voir la solution</button>
+        <div class="solution">
+          <div class="step"><div class="step-num">1</div><p>Après \(L_2 \leftarrow L_2 - 2L_1\) : \(\begin{pmatrix}1&2&|&3\\0&k-4&|&0\end{pmatrix}\)</p></div>
+          <div class="step"><div class="step-num">a</div><p>Si \(k \neq 4\) : \(y = 0\), \(x = 3\). Solution unique.</p></div>
+          <div class="step"><div class="step-num">b</div><p>Si \(k = 4\) : ligne \(0=0\) → infinité de solutions. \(y = t \in \mathbb{R}\), \(x = 3-2t\).</p></div>
+          <div class="step"><div class="step-num">c</div><p>Aucune solution impossible ici (si \(k=4\) on obtient \(0=0\), pas \(0=c\neq0\)). Donc cas (c) n'existe pas pour ce système particulier.</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="tab-content m4" data-level="eng">
+      <div class="exercise">
+        <div class="exercise-header"><span class="ex-badge eng">Ingénierie</span><span class="ex-num">4.E1</span></div>
+        <p><strong>Lois de Kirchhoff :</strong> Un circuit a 3 mailles avec les courants \(I_1, I_2, I_3\) (en A). Les équations des mailles donnent : \(3I_1 - I_2 = 12\), \(-I_1 + 4I_2 - I_3 = 0\), \(-I_2 + 2I_3 = -4\). Résoudre par Gauss pour trouver les 3 courants.</p>
+        <button class="sol-toggle" onclick="toggleSol(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg> Voir la solution</button>
+        <div class="solution">
+          <div class="step"><div class="step-num">1</div><p>Augmentée : \(\begin{pmatrix}3&-1&0&|&12\\-1&4&-1&|&0\\0&-1&2&|&-4\end{pmatrix}\)</p></div>
+          <div class="step"><div class="step-num">2</div><p>Après élimination complète : \(I_3 = -1\) A, \(I_2 = -\frac{1}{2}\cdot(-4-2(-1)) = -1\) A, \(I_1 = \frac{12+(-1)}{3} = \frac{11}{3}\) A.</p></div>
+          <div class="step"><div class="step-num">3</div><p>Le courant négatif \(I_2 = -1\) A signifie que la convention de signe choisie était opposée au sens réel du courant.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MODULE 5 ============ -->
+<section class="module" id="m5">
+  <div class="module-header">
+    <span class="module-num">MODULE 05</span>
+    <div>
+      <div class="module-title">Déterminants</div>
+      <div class="module-subtitle">Calcul, propriétés et interprétation géométrique</div>
+    </div>
+  </div>
+  <div class="section">
+    <h3>Théorie</h3>
+    <div class="def-box">
+      <div class="def-label">Déterminant 2×2</div>
+      <p>\(\det\begin{pmatrix}a&b\\c&d\end{pmatrix} = ad - bc\)</p>
+    </div>
+    <div class="def-box">
+      <div class="def-label">Déterminant 3×3 — Développement de Laplace</div>
+      <p>\(\det(A) = a_{11}C_{11} + a_{12}C_{12} + a_{13}C_{13}\) où \(C_{ij} = (-1)^{i+j}M_{ij}\), \(M_{ij}\) étant le mineur.</p>
+    </div>
+    <div class="theorem-box">
+      <div class="def-label">Interprétation géométrique</div>
+      <p>\(|\det(A)|\) = volume du parallélépipède formé par les colonnes de \(A\). Si \(\det(A) = 0\), les colonnes sont linéairement dépendantes et la matrice est singulière (non inversible).</p>
+    </div>
+    <div class="app-box">
+      <div class="app-label">💻 Application — Graphiques & Géométrie computationnelle</div>
+      <p>Le signe du déterminant \(\begin{vmatrix}B-A & C-A\end{vmatrix}\) détermine si trois points sont en ordre horaire ou anti-horaire — essentiel pour les algorithmes de triangulation et de rendu 3D.</p>
+    </div>
+  </div>
+  <div class="tabs-container">
+    <div class="tabs-header">
+      <button class="tab-btn easy active" onclick="switchTab(this,'m5','easy')">✦ Facile</button>
+      <button class="tab-btn medium" onclick="switchTab(this,'m5','medium')">◈ Intermédiaire</button>
+      <button class="tab-btn hard" onclick="switchTab(this,'m5','hard')">⬡ Difficile</button>
+      <button class="tab-btn eng" onclick="switchTab(this,'m5','eng')">⚙ Ingénierie</button>
+    </div>
+    <div class="tab-content m5 active" data-level="easy">
+      <div class="exercise">
+        <div class="exercise-header"><span class="ex-badge easy">Facile</span><span class="ex-num">5.1</span></div>
+        <p>Calcule le déterminant de \(A = \begin{pmatrix}4&3\\2&1\end{pmatrix}\) et \(B = \begin{pmatrix}-1&5\\3&-2\end{pmatrix}\). La matrice \(A\) est-elle inversible ?</p>
+        <button class="sol-toggle" onclick="toggleSol(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg> Voir la solution</button>
+        <div class="solution">
+          <p>\(\det(A) = 4(1)-3(2) = 4-6 = -2 \neq 0\). \(A\) est inversible ✓. \(\det(B) = (-1)(-2)-5(3) = 2-15 = -13 \neq 0\). \(B\) est aussi inversible.</p>
+        </div>
+      </div>
+    </div>
+    <div class="tab-content m5" data-level="medium">
+      <div class="exercise">
+        <div class="exercise-header"><span class="ex-badge medium">Intermédiaire</span><span class="ex-num">5.2</span></div>
+        <p>Calcule \(\det\begin{pmatrix}2&-1&3\\1&4&-2\\-3&2&1\end{pmatrix}\) par développement selon la première ligne.</p>
+        <button class="sol-toggle" onclick="toggleSol(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg> Voir la solution</button>
+        <div class="solution">
+          <div class="step"><div class="step-num">1</div><p>\(= 2\det\begin{pmatrix}4&-2\\2&1\end{pmatrix} - (-1)\det\begin{pmatrix}1&-2\\-3&1\end{pmatrix} + 3\det\begin{pmatrix}1&4\\-3&2\end{pmatrix}\)</p></div>
+          <div class="step"><div class="step-num">2</div><p>\(= 2(4+4) + 1(1-6) + 3(2+12) = 16 - 5 + 42 = 53\)</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="tab-content m5" data-level="hard">
+      <div class="exercise">
+        <div class="exercise-header"><span class="ex-badge hard">Difficile</span><span class="ex-num">5.3</span></div>
+        <p>Prouve que \(\det(AB) = \det(A)\det(B)\) pour des matrices \(2\times 2\). Utilise la définition directe.</p>
+        <button class="sol-toggle" onclick="toggleSol(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg> Voir la solution</button>
+        <div class="solution">
+          <div class="step"><div class="step-num">1</div><p>Soit \(A = \begin{pmatrix}a&b\\c&d\end{pmatrix}\), \(B = \begin{pmatrix}p&q\\r&s\end{pmatrix}\). Alors \(AB = \begin{pmatrix}ap+br&aq+bs\\cp+dr&cq+ds\end{pmatrix}\)</p></div>
+          <div class="step"><div class="step-num">2</div><p>\(\det(AB) = (ap+br)(cq+ds)-(aq+bs)(cp+dr)\)</p></div>
+          <div class="step"><div class="step-num">3</div><p>En développant et simplifiant : \(= apds + brcq - aqdr - bscp = (ad-bc)(ps-qr) = \det(A)\det(B)\). ∎</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="tab-content m5" data-level="eng">
+      <div class="exercise">
+        <div class="exercise-header"><span class="ex-badge eng">Ingénierie</span><span class="ex-num">5.E1</span></div>
+        <p><strong>Aire & Volume en CAO :</strong> Trois sommets d'un triangle dans le plan : \(A=(1,2)\), \(B=(4,6)\), \(C=(7,2)\). Calcule l'aire en utilisant le déterminant : \(\text{Aire} = \frac{1}{2}|\det\begin{pmatrix}B-A & C-A\end{pmatrix}|\).</p>
+        <button class="sol-toggle" onclick="toggleSol(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg> Voir la solution</button>
+        <div class="solution">
+          <div class="step"><div class="step-num">1</div><p>\(B-A = \begin{pmatrix}3\\4\end{pmatrix}\), \(C-A = \begin{pmatrix}6\\0\end{pmatrix}\)</p></div>
+          <div class="step"><div class="step-num">2</div><p>\(\det\begin{pmatrix}3&6\\4&0\end{pmatrix} = 0-24 = -24\)</p></div>
+          <div class="step"><div class="step-num">3</div><p>\(\text{Aire} = \frac{1}{2}|-24| = 12\) unités carrées. Le signe négatif indique un ordre horaire des points.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MODULE 6 ============ -->
+<section class="module" id="m6">
+  <div class="module-header">
+    <span class="module-num">MODULE 06</span>
+    <div>
+      <div class="module-title">Espaces Vectoriels</div>
+      <div class="module-subtitle">Définition, sous-espaces, indépendance linéaire et générateurs</div>
+    </div>
+  </div>
+  <div class="section">
+    <h3>Théorie</h3>
+    <div class="def-box">
+      <div class="def-label">Espace vectoriel</div>
+      <p>Un ensemble \(V\) muni de l'addition et de la multiplication scalaire satisfaisant 8 axiomes (fermeture, associativité, commutativité, élément neutre, inverse, distributivité...).</p>
+    </div>
+    <div class="def-box">
+      <div class="def-label">Indépendance linéaire</div>
+      <p>Les vecteurs \(\mathbf{v}_1,\ldots,\mathbf{v}_k\) sont linéairement indépendants (LI) si \(\alpha_1\mathbf{v}_1 + \cdots + \alpha_k\mathbf{v}_k = \mathbf{0} \Rightarrow \alpha_1 = \cdots = \alpha_k = 0\).</p>
+    </div>
+    <div class="def-box">
+      <div class="def-label">Span (espace engendré)</div>
+      <p>\(\text{span}\{\mathbf{v}_1,\ldots,\mathbf{v}_k\} = \{\alpha_1\mathbf{v}_1 + \cdots + \alpha_k\mathbf{v}_k \mid \alpha_i \in \mathbb{R}\}\)</p>
+    </div>
+    <div class="app-box">
+      <div class="app-label">🔬 Application — Compression & PCA</div>
+      <p>L'analyse en composantes principales (PCA) cherche un sous-espace de petite dimension qui "span" la majeure partie de la variance des données. Comprendre l'indépendance linéaire est crucial pour éviter la redondance d'information.</p>
+    </div>
+  </div>
+  <div class="tabs-container">
+    <div class="tabs-header">
+      <button class="tab-btn easy active" onclick="switchTab(this,'m6','easy')">✦ Facile</button>
+      <button class="tab-btn medium" onclick="switchTab(this,'m6','medium')">◈ Intermédiaire</button>
+      <button class="tab-btn hard" onclick="switchTab(this,'m6','hard')">⬡ Difficile</button>
+      <button class="tab-btn eng" onclick="switchTab(this,'m6','eng')">⚙ Ingénierie</button>
+    </div>
+    <div class="tab-content m6 active" data-level="easy">
+      <div class="exercise">
+        <div class="exercise-header"><span class="ex-badge easy">Facile</span><span class="ex-num">6.1</span></div>
+        <p>Les vecteurs \(\mathbf{v}_1 = \begin{pmatrix}1\\2\end{pmatrix}\) et \(\mathbf{v}_2 = \begin{pmatrix}2\\4\end{pmatrix}\) sont-ils linéairement indépendants ? Justifie.</p>
+        <button class="sol-toggle" onclick="toggleSol(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg> Voir la solution</button>
+        <div class="solution"><p><strong>Non.</strong> \(\mathbf{v}_2 = 2\mathbf{v}_1\). Donc \(2\mathbf{v}_1 - \mathbf{v}_2 = \mathbf{0}\) avec \(\alpha_1 = 2, \alpha_2 = -1\) non tous nuls. Ils sont linéairement dépendants (LD) — même direction géométriquement.</p></div>
+      </div>
+    </div>
+    <div class="tab-content m6" data-level="medium">
+      <div class="exercise">
+        <div class="exercise-header"><span class="ex-badge medium">Intermédiaire</span><span class="ex-num">6.2</span></div>
+        <p>Déterminer si \(\mathbf{v}_1=\begin{pmatrix}1\\0\\1\end{pmatrix}\), \(\mathbf{v}_2=\begin{pmatrix}0\\1\\1\end{pmatrix}\), \(\mathbf{v}_3=\begin{pmatrix}1\\1\\0\end{pmatrix}\) sont LI. Indice : calculer le déterminant de la matrice formée par ces vecteurs.</p>
+        <button class="sol-toggle" onclick="toggleSol(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg> Voir la solution</button>
+        <div class="solution">
+          <div class="step"><div class="step-num">1</div><p>\(\det\begin{pmatrix}1&0&1\\0&1&1\\1&1&0\end{pmatrix} = 1(0-1)-0+1(0-1) = -1-1 = -2 \neq 0\)</p></div>
+          <div class="step"><div class="step-num">2</div><p>Déterminant non nul → les vecteurs sont <strong>linéairement indépendants</strong>. Ils forment une base de \(\mathbb{R}^3\).</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="tab-content m6" data-level="hard">
+      <div class="exercise">
+        <div class="exercise-header"><span class="ex-badge hard">Difficile</span><span class="ex-num">6.3</span></div>
+        <p>Montre que l'ensemble \(W = \{(x,y,z) \in \mathbb{R}^3 \mid x + 2y - z = 0\}\) est un sous-espace vectoriel de \(\mathbb{R}^3\). Trouve une base pour \(W\) et sa dimension.</p>
+        <button class="sol-toggle" onclick="toggleSol(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg> Voir la solution</button>
+        <div class="solution">
+          <div class="step"><div class="step-num">1</div><p><strong>Fermeture addition :</strong> Si \(\mathbf{u}, \mathbf{v} \in W\) alors \(u_1+2u_2-u_3=0\) et \(v_1+2v_2-v_3=0\). Donc \((u_1+v_1)+2(u_2+v_2)-(u_3+v_3) = 0\). \(\mathbf{u}+\mathbf{v} \in W\). ✓</p></div>
+          <div class="step"><div class="step-num">2</div><p><strong>Fermeture scalaire :</strong> \(\alpha(u_1+2u_2-u_3) = \alpha \cdot 0 = 0\). \(\alpha\mathbf{u} \in W\). ✓. Contient \(\mathbf{0}\). ✓. Donc \(W\) est un sous-espace.</p></div>
+          <div class="step"><div class="step-num">3</div><p><strong>Base :</strong> \(x = z - 2y\). Paramétrise : \(y=s, z=t \Rightarrow (x,y,z) = s(-2,1,0)+t(1,0,1)\). Base : \(\left\{\begin{pmatrix}-2\\1\\0\end{pmatrix}, \begin{pmatrix}1\\0\\1\end{pmatrix}\right\}\). Dimension \(= 2\).</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="tab-content m6" data-level="eng">
+      <div class="exercise">
+        <div class="exercise-header"><span class="ex-badge eng">Ingénierie</span><span class="ex-num">6.E1</span></div>
+        <p><strong>Traitement du signal :</strong> Les fonctions \(\sin(t)\), \(\cos(t)\), \(\sin(2t)\) sont-elles linéairement indépendantes comme vecteurs dans l'espace des fonctions continues ? Explique l'importance pour la décomposition de Fourier.</p>
+        <button class="sol-toggle" onclick="toggleSol(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg> Voir la solution</button>
+        <div class="solution">
+          <p><strong>Oui, elles sont LI.</strong> Si \(\alpha\sin t + \beta\cos t + \gamma\sin 2t = 0\) pour tout \(t\), en évaluant à \(t=0\) : \(\beta=0\). À \(t=\pi/2\) : \(\alpha=0\). À \(t=\pi/4\) : \(\gamma=0\). L'indépendance linéaire des harmoniques est le fondement de la transformée de Fourier — chaque fréquence porte une information unique, non redondante.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MODULE 7 ============ -->
+<section class="module" id="m7">
+  <div class="module-header">
+    <span class="module-num">MODULE 07</span>
+    <div>
+      <div class="module-title">Bases & Dimension</div>
+      <div class="module-subtitle">Base canonique, changement de base, rang</div>
+    </div>
+  </div>
+  <div class="section">
+    <h3>Théorie</h3>
+    <div class="def-box">
+      <div class="def-label">Base</div>
+      <p>Un ensemble \(\mathcal{B} = \{\mathbf{b}_1,\ldots,\mathbf{b}_n\}\) est une base de \(V\) si les vecteurs sont (1) linéairement indépendants et (2) engendrent \(V\).</p>
+    </div>
+    <div class="def-box">
+      <div class="def-label">Dimension</div>
+      <p>\(\dim(V)\) = nombre de vecteurs dans n'importe quelle base de \(V\). C'est un invariant de l'espace.</p>
+    </div>
+    <div class="theorem-box">
+      <div class="def-label">Théorème du rang</div>
+      <p>Pour \(A \in \mathbb{R}^{m\times n}\) : \(\text{rang}(A) + \text{nullité}(A) = n\)</p>
+    </div>
+    <div class="app-box">
+      <div class="app-label">📊 Application — Réduction de dimension (PCA)</div>
+      <p>PCA trouve une nouvelle base (composantes principales) pour \(\mathbb{R}^d\) où les premières \(k\) directions capturent le maximum de variance. On réduit la dimension de \(d=10000\) à \(k=50\) sans perdre l'essentiel de l'information.</p>
+    </div>
+  </div>
+  <div class="tabs-container">
+    <div class="tabs-header">
+      <button class="tab-btn easy active" onclick="switchTab(this,'m7','easy')">✦ Facile</button>
+      <button class="tab-btn medium" onclick="switchTab(this,'m7','medium')">◈ Intermédiaire</button>
+      <button class="tab-btn hard" onclick="switchTab(this,'m7','hard')">⬡ Difficile</button>
+      <button class="tab-btn eng" onclick="switchTab(this,'m7','eng')">⚙ Ingénierie</button>
+    </div>
+    <div class="tab-content m7 active" data-level="easy">
+      <div class="exercise">
+        <div class="exercise-header"><span class="ex-badge easy">Facile</span><span class="ex-num">7.1</span></div>
+        <p>Quelle est la base canonique de \(\mathbb{R}^3\) ? Exprime \(\mathbf{v} = \begin{pmatrix}5\\-2\\7\end{pmatrix}\) comme combinaison linéaire de la base canonique.</p>
+        <button class="sol-toggle" onclick="toggleSol(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg> Voir la solution</button>
+        <div class="solution"><p>Base canonique : \(\mathbf{e}_1=\begin{pmatrix}1\\0\\0\end{pmatrix}\), \(\mathbf{e}_2=\begin{pmatrix}0\\1\\0\end{pmatrix}\), \(\mathbf{e}_3=\begin{pmatrix}0\\0\\1\end{pmatrix}\). Alors \(\mathbf{v} = 5\mathbf{e}_1 - 2\mathbf{e}_2 + 7\mathbf{e}_3\). Les coordonnées dans la base canonique sont simplement les composantes !</p></div>
+      </div>
+    </div>
+    <div class="tab-content m7" data-level="medium">
+      <div class="exercise">
+        <div class="exercise-header"><span class="ex-badge medium">Intermédiaire</span><span class="ex-num">7.2</span></div>
+        <p>Soit la base \(\mathcal{B} = \left\{\begin{pmatrix}1\\1\end{pmatrix}, \begin{pmatrix}1\\-1\end{pmatrix}\right\}\). Exprime \(\mathbf{v} = \begin{pmatrix}3\\1\end{pmatrix}\) dans la base \(\mathcal{B}\). Que sont les coordonnées \([\mathbf{v}]_\mathcal{B}\) ?</p>
+        <button class="sol-toggle" onclick="toggleSol(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg> Voir la solution</button>
+        <div class="solution">
+          <div class="step"><div class="step-num">1</div><p>On cherche \(\alpha, \beta\) tels que \(\alpha\begin{pmatrix}1\\1\end{pmatrix} + \beta\begin{pmatrix}1\\-1\end{pmatrix} = \begin{pmatrix}3\\1\end{pmatrix}\)</p></div>
+          <div class="step"><div class="step-num">2</div><p>Système : \(\alpha+\beta=3\) et \(\alpha-\beta=1\). Donc \(\alpha=2, \beta=1\).</p></div>
+          <div class="step"><div class="step-num">3</div><p>\([\mathbf{v}]_\mathcal{B} = \begin{pmatrix}2\\1\end{pmatrix}\). Le vecteur a les coordonnées 2 et 1 dans la nouvelle base.</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="tab-content m7" data-level="hard">
+      <div class="exercise">
+        <div class="exercise-header"><span class="ex-badge hard">Difficile</span><span class="ex-num">7.3</span></div>
+        <p>Soit \(A = \begin{pmatrix}1&2&3&4\\0&1&2&3\\0&0&0&1\end{pmatrix}\). Calcule le rang de \(A\), trouve une base pour l'espace-nul (\(\ker A\)) et l'espace-colonne (\(\text{col}(A)\)). Vérifie le théorème du rang.</p>
+        <button class="sol-toggle" onclick="toggleSol(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg> Voir la solution</button>
+        <div class="solution">
+          <div class="step"><div class="step-num">1</div><p>\(A\) est déjà en forme échelon. 3 pivots → \(\text{rang}(A) = 3\).</p></div>
+          <div class="step"><div class="step-num">2</div><p>\(\ker A\) : variable libre \(x_3 = t\). Résoudre \(A\mathbf{x}=\mathbf{0}\) donne \(\mathbf{x} = t\begin{pmatrix}-1\\-2\\1\\0\end{pmatrix}\). Dim\((\ker A) = 1\).</p></div>
+          <div class="step"><div class="step-num">3</div><p>Base de \(\text{col}(A)\) = colonnes pivots de \(A\) : \(\left\{\begin{pmatrix}1\\0\\0\end{pmatrix}, \begin{pmatrix}2\\1\\0\end{pmatrix}, \begin{pmatrix}4\\3\\1\end{pmatrix}\right\}\). Rang + Nullité = \(3 + 1 = 4 = n\). ✓</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="tab-content m7" data-level="eng">
+      <div class="exercise">
+        <div class="exercise-header"><span class="ex-badge eng">Ingénierie</span><span class="ex-num">7.E1</span></div>
+        <p><strong>Compression d'images :</strong> Une image 100×100 pixels est un vecteur dans \(\mathbb{R}^{10000}\). PCA révèle que 95% de la variance est capturée par les 50 premières composantes principales. Quelle est la réduction de dimension ? Exprime cela en termes de changement de base.</p>
+        <button class="sol-toggle" onclick="toggleSol(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg> Voir la solution</button>
+        <div class="solution">
+          <p>Réduction : \(10000 \to 50\) → facteur \(\times 200\). On change de la base canonique de pixels vers la base des composantes principales \(\{\mathbf{p}_1,\ldots,\mathbf{p}_{50}\}\). Chaque image est approchée par \(\mathbf{x} \approx \sum_{i=1}^{50} c_i \mathbf{p}_i\) où \(c_i = \mathbf{x}^\top\mathbf{p}_i\) sont les nouvelles coordonnées. On stocke 50 scalaires au lieu de 10000.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MODULE 8 ============ -->
+<section class="module" id="m8">
+  <div class="module-header">
+    <span class="module-num">MODULE 08</span>
+    <div>
+      <div class="module-title">Transformations Linéaires</div>
+      <div class="module-subtitle">Noyau, image, rang et représentation matricielle</div>
+    </div>
+  </div>
+  <div class="section">
+    <h3>Théorie</h3>
+    <div class="def-box">
+      <div class="def-label">Transformation linéaire</div>
+      <p>Une fonction \(T: V \to W\) est linéaire si \(T(\alpha\mathbf{u}+\beta\mathbf{v}) = \alpha T(\mathbf{u})+\beta T(\mathbf{v})\) pour tous \(\mathbf{u},\mathbf{v} \in V\) et \(\alpha,\beta \in \mathbb{R}\).</p>
+    </div>
+    <div class="def-box">
+      <div class="def-label">Noyau et Image</div>
+      <p>\(\ker(T) = \{\mathbf{v} \in V \mid T(\mathbf{v}) = \mathbf{0}\}\) — ce qui "s'écrase" à zéro.<br>
+      \(\text{im}(T) = \{T(\mathbf{v}) \mid \mathbf{v} \in V\}\) — tout ce que \(T\) peut produire.</p>
+    </div>
+    <div class="app-box">
+      <div class="app-label">🖼️ Application — Vision par ordinateur</div>
+      <p>En traitement d'image, les convolutions sont des transformations linéaires. La détection de contours par le filtre de Sobel, le flou gaussien, et les opérations de pooling dans les CNN sont toutes des transformations linéaires (ou affines) appliquées aux images.</p>
+    </div>
+  </div>
+  <div class="tabs-container">
+    <div class="tabs-header">
+      <button class="tab-btn easy active" onclick="switchTab(this,'m8','easy')">✦ Facile</button>
+      <button class="tab-btn medium" onclick="switchTab(this,'m8','medium')">◈ Intermédiaire</button>
+      <button class="tab-btn hard" onclick="switchTab(this,'m8','hard')">⬡ Difficile</button>
+      <button class="tab-btn eng" onclick="switchTab(this,'m8','eng')">⚙ Ingénierie</button>
+    </div>
+    <div class="tab-content m8 active" data-level="easy">
+      <div class="exercise">
+        <div class="exercise-header"><span class="ex-badge easy">Facile</span><span class="ex-num">8.1</span></div>
+        <p>La fonction \(T\begin{pmatrix}x\\y\end{pmatrix} = \begin{pmatrix}2x\\3y\end{pmatrix}\) est-elle linéaire ? Trouve sa matrice de représentation.</p>
+        <button class="sol-toggle" onclick="toggleSol(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg> Voir la solution</button>
+        <div class="solution">
+          <div class="step"><div class="step-num">1</div><p>Test linéarité : \(T(\alpha\mathbf{u}+\beta\mathbf{v}) = \begin{pmatrix}2(\alpha u_1+\beta v_1)\\3(\alpha u_2+\beta v_2)\end{pmatrix} = \alpha T(\mathbf{u})+\beta T(\mathbf{v})\). ✓ Oui, linéaire.</p></div>
+          <div class="step"><div class="step-num">2</div><p>Matrice : \(A = \begin{pmatrix}2&0\\0&3\end{pmatrix}\) (matrice diagonale). \(T(\mathbf{x}) = A\mathbf{x}\).</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="tab-content m8" data-level="medium">
+      <div class="exercise">
+        <div class="exercise-header"><span class="ex-badge medium">Intermédiaire</span><span class="ex-num">8.2</span></div>
+        <p>Soit \(T: \mathbb{R}^3 \to \mathbb{R}^2\) définie par \(T\begin{pmatrix}x\\y\\z\end{pmatrix} = \begin{pmatrix}x+y\\y-z\end{pmatrix}\). Trouve \(\ker(T)\) et \(\text{im}(T)\). Vérifie le théorème rang-nullité.</p>
+        <button class="sol-toggle" onclick="toggleSol(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg> Voir la solution</button>
+        <div class="solution">
+          <div class="step"><div class="step-num">1</div><p>Matrice : \(A = \begin{pmatrix}1&1&0\\0&1&-1\end{pmatrix}\)</p></div>
+          <div class="step"><div class="step-num">2</div><p>\(\ker T\) : \(A\mathbf{x}=\mathbf{0}\). Variable libre \(z=t\), \(y=t\), \(x=-t\). Base : \(\begin{pmatrix}-1\\1\\1\end{pmatrix}\). Dim\(=1\).</p></div>
+          <div class="step"><div class="step-num">3</div><p>\(\text{im}(T) = \mathbb{R}^2\) (les colonnes pivots couvrent \(\mathbb{R}^2\)). Rang=2. Vérif : \(2+1=3=n\). ✓</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="tab-content m8" data-level="hard">
+      <div class="exercise">
+        <div class="exercise-header"><span class="ex-badge hard">Difficile</span><span class="ex-num">8.3</span></div>
+        <p>Montre que la dérivation \(D: \mathcal{P}_2 \to \mathcal{P}_1\) définie par \(D(ax^2+bx+c) = 2ax+b\) est une transformation linéaire. Trouve sa matrice dans les bases canoniques \(\{x^2,x,1\}\) et \(\{x,1\}\).</p>
+        <button class="sol-toggle" onclick="toggleSol(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg> Voir la solution</button>
+        <div class="solution">
+          <div class="step"><div class="step-num">1</div><p>Linéarité : \(D(p+q) = (p+q)' = p'+q' = D(p)+D(q)\) et \(D(\alpha p) = \alpha p' = \alpha D(p)\). ✓</p></div>
+          <div class="step"><div class="step-num">2</div><p>Images des vecteurs de base : \(D(x^2)=2x\), \(D(x)=1\), \(D(1)=0\).</p></div>
+          <div class="step"><div class="step-num">3</div><p>Matrice : \([D] = \begin{pmatrix}2&0&0\\0&1&0\end{pmatrix}\) où chaque colonne est l'image d'un vecteur de base exprimée dans \(\{x,1\}\).</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="tab-content m8" data-level="eng">
+      <div class="exercise">
+        <div class="exercise-header"><span class="ex-badge eng">Ingénierie</span><span class="ex-num">8.E1</span></div>
+        <p><strong>Filtre de Sobel (Vision IA) :</strong> Le filtre \(G_x = \begin{pmatrix}-1&0&1\\-2&0&2\\-1&0&1\end{pmatrix}\) est appliqué à un patch 3×3 d'une image. Est-ce une transformation linéaire ? Si l'entrée est \(\begin{pmatrix}1&2&3\\4&5&6\\7&8&9\end{pmatrix}\), calcule l'activation (produit scalaire vectorisé) qui détecte les bords verticaux.</p>
+        <button class="sol-toggle" onclick="toggleSol(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg> Voir la solution</button>
+        <div class="solution">
+          <div class="step"><div class="step-num">1</div><p>Oui, la convolution est une transformation linéaire (somme pondérée des pixels).</p></div>
+          <div class="step"><div class="step-num">2</div><p>Vectorisation : \(\mathbf{x} = (1,2,3,4,5,6,7,8,9)^\top\), \(\mathbf{w} = (-1,0,1,-2,0,2,-1,0,1)^\top\).</p></div>
+          <div class="step"><div class="step-num">3</div><p>\(G = \mathbf{w}^\top\mathbf{x} = -1(1)+0(2)+1(3)-2(4)+0(5)+2(6)-1(7)+0(8)+1(9) = -1+0+3-8+0+12-7+0+9 = 8\). Valeur positive élevée → bord vertical détecté.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MODULE 9 ============ -->
+<section class="module" id="m9">
+  <div class="module-header">
+    <span class="module-num">MODULE 09</span>
+    <div>
+      <div class="module-title">Valeurs Propres & Vecteurs Propres</div>
+      <div class="module-subtitle">Définition, calcul, diagonalisation et applications</div>
+    </div>
+  </div>
+  <div class="section">
+    <h3>Théorie</h3>
+    <div class="def-box">
+      <div class="def-label">Définition fondamentale</div>
+      <p>Si \(A\mathbf{v} = \lambda\mathbf{v}\) avec \(\mathbf{v} \neq \mathbf{0}\), alors \(\lambda\) est une <strong>valeur propre</strong> et \(\mathbf{v}\) un <strong>vecteur propre</strong> associé. La transformation \(A\) n'étire (ou compresse) que \(\mathbf{v}\), sans le dévier.</p>
+    </div>
+    <div class="formula">
+      \[\det(A - \lambda I) = 0 \quad \text{(équation caractéristique)}\]
+    </div>
+    <div class="theorem-box">
+      <div class="def-label">Diagonalisation</div>
+      <p>Si \(A\) a \(n\) vecteurs propres LI, alors \(A = PDP^{-1}\) où \(D\) est diagonale (valeurs propres) et \(P\) est la matrice des vecteurs propres.</p>
+    </div>
+    <div class="app-box">
+      <div class="app-label">🌐 Application — Google PageRank & IA</div>
+      <p>PageRank de Google est le vecteur propre dominant de la matrice de transition du web, associé à \(\lambda=1\). En ML, PCA utilise les vecteurs propres de la matrice de covariance. La diagonalisation accélère le calcul de \(A^n\) : \(A^n = PD^nP^{-1}\), crucial pour les systèmes dynamiques.</p>
+    </div>
+  </div>
+  <div class="section">
+    <h3>Exemple résolu</h3>
+    <div class="example-solved">
+      <div class="ex-label">⬡ Exemple 9.1 — Calcul complet</div>
+      <p style="color:var(--text2);margin-bottom:12px;"><strong style="color:var(--text)">Problème :</strong> Trouver les valeurs et vecteurs propres de \(A = \begin{pmatrix}3&1\\1&3\end{pmatrix}\).</p>
+      <div class="step"><div class="step-num">1</div><p>Équation caractéristique : \(\det(A-\lambda I) = \det\begin{pmatrix}3-\lambda&1\\1&3-\lambda\end{pmatrix} = (3-\lambda)^2 - 1 = 0\)</p></div>
+      <div class="step"><div class="step-num">2</div><p>\(\lambda^2 - 6\lambda + 8 = 0 \Rightarrow (\lambda-4)(\lambda-2) = 0\). Valeurs propres : \(\lambda_1 = 4\), \(\lambda_2 = 2\).</p></div>
+      <div class="step"><div class="step-num">3</div><p>Pour \(\lambda_1=4\) : \((A-4I)\mathbf{v}=\mathbf{0} \Rightarrow \begin{pmatrix}-1&1\\1&-1\end{pmatrix}\mathbf{v}=\mathbf{0}\). Vecteur propre : \(\mathbf{v}_1 = \begin{pmatrix}1\\1\end{pmatrix}\).</p></div>
+      <div class="step"><div class="step-num">4</div><p>Pour \(\lambda_2=2\) : \(\mathbf{v}_2 = \begin{pmatrix}1\\-1\end{pmatrix}\). Diagonalisation : \(A = \begin{pmatrix}1&1\\1&-1\end{pmatrix}\begin{pmatrix}4&0\\0&2\end{pmatrix}\begin{pmatrix}1&1\\1&-1\end{pmatrix}^{-1}\).</p></div>
+    </div>
+  </div>
+  <div class="tabs-container">
+    <div class="tabs-header">
+      <button class="tab-btn easy active" onclick="switchTab(this,'m9','easy')">✦ Facile</button>
+      <button class="tab-btn medium" onclick="switchTab(this,'m9','medium')">◈ Intermédiaire</button>
+      <button class="tab-btn hard" onclick="switchTab(this,'m9','hard')">⬡ Difficile</button>
+      <button class="tab-btn eng" onclick="switchTab(this,'m9','eng')">⚙ Ingénierie</button>
+    </div>
+    <div class="tab-content m9 active" data-level="easy">
+      <div class="exercise">
+        <div class="exercise-header"><span class="ex-badge easy">Facile</span><span class="ex-num">9.1</span></div>
+        <p>Vérifie que \(\mathbf{v} = \begin{pmatrix}1\\2\end{pmatrix}\) est un vecteur propre de \(A = \begin{pmatrix}3&2\\1&4\end{pmatrix}\) et trouve la valeur propre associée.</p>
+        <button class="sol-toggle" onclick="toggleSol(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg> Voir la solution</button>
+        <div class="solution">
+          <p>\(A\mathbf{v} = \begin{pmatrix}3+4\\1+8\end{pmatrix} = \begin{pmatrix}7\\9\end{pmatrix}\). Est-ce \(\lambda\begin{pmatrix}1\\2\end{pmatrix}\) ? Non : \(\lambda=7\) donne \(\begin{pmatrix}7\\14\end{pmatrix} \neq \begin{pmatrix}7\\9\end{pmatrix}\). <strong>\(\mathbf{v}\) n'est pas vecteur propre de cette matrice.</strong></p>
+        </div>
+      </div>
+    </div>
+    <div class="tab-content m9" data-level="medium">
+      <div class="exercise">
+        <div class="exercise-header"><span class="ex-badge medium">Intermédiaire</span><span class="ex-num">9.2</span></div>
+        <p>Trouve les valeurs et vecteurs propres de \(A = \begin{pmatrix}5&-2\\2&1\end{pmatrix}\).</p>
+        <button class="sol-toggle" onclick="toggleSol(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg> Voir la solution</button>
+        <div class="solution">
+          <div class="step"><div class="step-num">1</div><p>\(\det(A-\lambda I) = (5-\lambda)(1-\lambda)+4 = \lambda^2-6\lambda+9 = (\lambda-3)^2 = 0\). Valeur propre : \(\lambda = 3\) (multiplicité 2).</p></div>
+          <div class="step"><div class="step-num">2</div><p>\((A-3I) = \begin{pmatrix}2&-2\\2&-2\end{pmatrix} \Rightarrow x = y\). Vecteur propre : \(\mathbf{v} = \begin{pmatrix}1\\1\end{pmatrix}\). Une seule direction propre — matrice non diagonalisable.</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="tab-content m9" data-level="hard">
+      <div class="exercise">
+        <div class="exercise-header"><span class="ex-badge hard">Difficile</span><span class="ex-num">9.3</span></div>
+        <p>Utilise la diagonalisation pour calculer \(A^{10}\) avec \(A = \begin{pmatrix}3&1\\1&3\end{pmatrix}\) (valeurs propres 4 et 2, vecteurs propres \(\begin{pmatrix}1\\1\end{pmatrix}\) et \(\begin{pmatrix}1\\-1\end{pmatrix}\)).</p>
+        <button class="sol-toggle" onclick="toggleSol(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg> Voir la solution</button>
+        <div class="solution">
+          <div class="step"><div class="step-num">1</div><p>\(A = PDP^{-1}\) donc \(A^{10} = PD^{10}P^{-1}\) avec \(D^{10} = \begin{pmatrix}4^{10}&0\\0&2^{10}\end{pmatrix} = \begin{pmatrix}1048576&0\\0&1024\end{pmatrix}\)</p></div>
+          <div class="step"><div class="step-num">2</div><p>\(P = \begin{pmatrix}1&1\\1&-1\end{pmatrix}\), \(P^{-1} = \frac{1}{2}\begin{pmatrix}1&1\\1&-1\end{pmatrix}\)</p></div>
+          <div class="step"><div class="step-num">3</div><p>\(A^{10} = \frac{1}{2}\begin{pmatrix}4^{10}+2^{10}&4^{10}-2^{10}\\4^{10}-2^{10}&4^{10}+2^{10}\end{pmatrix} = \begin{pmatrix}524800&523776\\523776&524800\end{pmatrix}\)</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="tab-content m9" data-level="eng">
+      <div class="exercise">
+        <div class="exercise-header"><span class="ex-badge eng">Ingénierie</span><span class="ex-num">9.E1</span></div>
+        <p><strong>Vibrations mécaniques :</strong> Les fréquences naturelles de vibration d'un système masse-ressort sont les \(\sqrt{\lambda_i}\) des valeurs propres de la matrice de rigidité. Pour \(K = \begin{pmatrix}2&-1\\-1&2\end{pmatrix}\), trouve les fréquences naturelles (en \(\omega^2\)) et les modes de vibration (vecteurs propres).</p>
+        <button class="sol-toggle" onclick="toggleSol(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg> Voir la solution</button>
+        <div class="solution">
+          <div class="step"><div class="step-num">1</div><p>\(\det(K-\lambda I) = (2-\lambda)^2-1 = 0 \Rightarrow \lambda_1 = 1, \lambda_2 = 3\)</p></div>
+          <div class="step"><div class="step-num">2</div><p>Mode 1 (\(\lambda=1, \omega_1=1\)) : \(\mathbf{v}_1=\begin{pmatrix}1\\1\end{pmatrix}\) → les 2 masses oscillent en phase (même direction).</p></div>
+          <div class="step"><div class="step-num">3</div><p>Mode 2 (\(\lambda=3, \omega_2=\sqrt{3}\)) : \(\mathbf{v}_2=\begin{pmatrix}1\\-1\end{pmatrix}\) → oscillation en opposition de phase. Toute vibration = combinaison de ces 2 modes fondamentaux.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MODULE 10 ============ -->
+<section class="module" id="m10">
+  <div class="module-header">
+    <span class="module-num">MODULE 10</span>
+    <div>
+      <div class="module-title">Applications Modernes</div>
+      <div class="module-subtitle">IA, réseaux de neurones, PageRank, SVD et science des données</div>
+    </div>
+  </div>
+  <div class="section">
+    <h3>Synthèse des applications</h3>
+    <div class="app-box">
+      <div class="app-label">🤖 Réseaux de neurones — Propagation avant</div>
+      <p>Chaque couche : \(\mathbf{a}^{(l)} = \sigma(W^{(l)}\mathbf{a}^{(l-1)} + \mathbf{b}^{(l)})\). L'algèbre linéaire est le moteur : \(W\mathbf{x}\) est une transformation linéaire, \(\sigma\) est la non-linéarité.</p>
+    </div>
+    <div class="app-box">
+      <div class="app-label">📸 SVD — Compression d'images</div>
+      <p>Toute matrice \(A = U\Sigma V^\top\) (décomposition en valeurs singulières). Pour comprimer : garder les \(k\) plus grandes valeurs singulières. \(A_k = U_k\Sigma_k V_k^\top\) est la meilleure approximation de rang \(k\) de \(A\).</p>
+    </div>
+    <div class="app-box">
+      <div class="app-label">🌐 Google PageRank</div>
+      <p>La matrice de liens entre \(n\) pages web \(M\). PageRank = vecteur propre dominant \(\mathbf{r}\) tel que \(M\mathbf{r} = \mathbf{r}\) (valeur propre \(\lambda=1\)). La puissance itérée converge vers ce vecteur.</p>
+    </div>
+    <div class="app-box">
+      <div class="app-label">📊 Régression linéaire — Moindres carrés</div>
+      <p>Minimiser \(\|A\mathbf{x}-\mathbf{b}\|^2\) → solution normale : \(A^\top A\mathbf{x} = A^\top\mathbf{b}\). C'est le fondement de tout apprentissage supervisé linéaire.</p>
+    </div>
+  </div>
+
+  <div class="tabs-container">
+    <div class="tabs-header">
+      <button class="tab-btn easy active" onclick="switchTab(this,'m10','easy')">✦ Facile</button>
+      <button class="tab-btn medium" onclick="switchTab(this,'m10','medium')">◈ Intermédiaire</button>
+      <button class="tab-btn hard" onclick="switchTab(this,'m10','hard')">⬡ Difficile</button>
+      <button class="tab-btn eng" onclick="switchTab(this,'m10','eng')">⚙ Ingénierie</button>
+    </div>
+    <div class="tab-content m10 active" data-level="easy">
+      <div class="exercise">
+        <div class="exercise-header"><span class="ex-badge easy">Facile</span><span class="ex-num">10.1</span></div>
+        <p>Un réseau de neurones a une couche avec \(W = \begin{pmatrix}0.5&-0.3\\0.2&0.8\\-0.1&0.4\end{pmatrix}\) et biais \(\mathbf{b} = \begin{pmatrix}0.1\\-0.2\\0.3\end{pmatrix}\). Pour l'entrée \(\mathbf{x} = \begin{pmatrix}1\\-1\end{pmatrix}\), calcule la pré-activation \(W\mathbf{x}+\mathbf{b}\).</p>
+        <button class="sol-toggle" onclick="toggleSol(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg> Voir la solution</button>
+        <div class="solution">
+          <p>\(W\mathbf{x} = \begin{pmatrix}0.5-(-0.3)\\0.2-0.8\\-0.1-0.4\end{pmatrix} = \begin{pmatrix}0.8\\-0.6\\-0.5\end{pmatrix}\). Avec biais : \(\begin{pmatrix}0.9\\-0.8\\-0.2\end{pmatrix}\). Chaque composante serait ensuite passée dans \(\sigma\) (ex. ReLU ou sigmoid).</p>
+        </div>
+      </div>
+    </div>
+    <div class="tab-content m10" data-level="medium">
+      <div class="exercise">
+        <div class="exercise-header"><span class="ex-badge medium">Intermédiaire</span><span class="ex-num">10.2</span></div>
+        <p><strong>PageRank simplifié :</strong> 3 pages web. Matrice de transition \(M = \begin{pmatrix}0&0.5&0.5\\1&0&0\\0&0.5&0.5\end{pmatrix}\). Pars de \(\mathbf{r}_0 = \begin{pmatrix}1/3\\1/3\\1/3\end{pmatrix}\) et applique la puissance itérée 3 fois : \(\mathbf{r}_{k+1} = M\mathbf{r}_k\). Vers quoi converge-t-il ?</p>
+        <button class="sol-toggle" onclick="toggleSol(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg> Voir la solution</button>
+        <div class="solution">
+          <div class="step"><div class="step-num">1</div><p>\(\mathbf{r}_1 = M\mathbf{r}_0 = \begin{pmatrix}1/3\\1/3\\1/3\end{pmatrix}\) (symétrie maintenue ici, car \(\mathbf{r}_0\) est uniforme).</p></div>
+          <div class="step"><div class="step-num">2</div><p>Le vecteur propre de \(M\) pour \(\lambda=1\) donne le vrai PageRank. On résout \(M\mathbf{r}=\mathbf{r}\) : \(\mathbf{r} = \begin{pmatrix}0.5\\0.25\\0.25\end{pmatrix}\) (normalisé). La page 1 a le double de popularité des autres !</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="tab-content m10" data-level="hard">
+      <div class="exercise">
+        <div class="exercise-header"><span class="ex-badge hard">Difficile</span><span class="ex-num">10.3</span></div>
+        <p><strong>Régression linéaire :</strong> On a les données \((1,2),(2,3),(3,5),(4,4)\). Formule le problème en \(A\mathbf{x}=\mathbf{b}\) avec \(\mathbf{x}=(m,b)^\top\) (pente, ordonnée). Résoudre les équations normales \(A^\top A\mathbf{x} = A^\top\mathbf{b}\) pour trouver la droite des moindres carrés.</p>
+        <button class="sol-toggle" onclick="toggleSol(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg> Voir la solution</button>
+        <div class="solution">
+          <div class="step"><div class="step-num">1</div><p>\(A = \begin{pmatrix}1&1\\2&1\\3&1\\4&1\end{pmatrix}\), \(\mathbf{b} = \begin{pmatrix}2\\3\\5\\4\end{pmatrix}\)</p></div>
+          <div class="step"><div class="step-num">2</div><p>\(A^\top A = \begin{pmatrix}30&10\\10&4\end{pmatrix}\), \(A^\top\mathbf{b} = \begin{pmatrix}41\\14\end{pmatrix}\)</p></div>
+          <div class="step"><div class="step-num">3</div><p>Résoudre : \(m = \frac{41\cdot4-14\cdot10}{30\cdot4-10^2} = \frac{164-140}{20} = 1.2\), \(b = \frac{14-10\cdot1.2}{4} = 0.5\). Droite : \(y = 1.2x + 0.5\).</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="tab-content m10" data-level="eng">
+      <div class="exercise">
+        <div class="exercise-header"><span class="ex-badge eng">Ingénierie</span><span class="ex-num">10.E1</span></div>
+        <p><strong>SVD & Compression :</strong> La matrice \(A = \begin{pmatrix}3&0\\4&5\\0&4\end{pmatrix}\) représente une mini-image. Sa SVD donne \(\sigma_1=7.15, \sigma_2=2.98\). (a) Si on garde seulement \(\sigma_1\), quel est le ratio de compression ? (b) L'erreur de Frobenius de l'approximation rang-1 est \(\|A-A_1\|_F = \sigma_2 = 2.98\). Comment interpréter ça ?</p>
+        <button class="sol-toggle" onclick="toggleSol(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg> Voir la solution</button>
+        <div class="solution">
+          <div class="step"><div class="step-num">a</div><p>Original : \(3\times2=6\) valeurs. Rang-1 SVD stocke : \(u_1\) (3 valeurs) + \(\sigma_1\) (1) + \(v_1^\top\) (2) = 6 valeurs. Ici pas de gain. Mais pour une image \(1000\times1000\), rang-50 → \(50\times2000=100000\) vs \(10^6\) : compression \(\times10\).</p></div>
+          <div class="step"><div class="step-num">b</div><p>L'erreur \(\sigma_2/\sqrt{\sigma_1^2+\sigma_2^2} = 2.98/7.75 \approx 38\%\) de l'information est perdue. En pratique, on garde suffisamment de valeurs singulières pour que l'erreur relative soit < 5%.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<div style="margin-top:40px;padding:24px 0;border-top:1px solid var(--border);text-align:center;">
+  <p style="color:var(--text3);font-size:13px;">Algèbre Linéaire — Cours Complet · Tous modules couverts · 80+ exercices avec solutions</p>
+  <p style="color:var(--text3);font-size:12px;margin-top:4px;">Conçu pour les étudiants en informatique et en génie</p>
+</div>
+
+</main>
+</div>
+
+<script>
+function switchTab(btn, moduleId, level) {
+  const container = btn.closest('.tabs-container');
+  container.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  container.querySelectorAll('.tab-content').forEach(c => {
+    c.classList.remove('active');
+    if (c.classList.contains(moduleId) && c.dataset.level === level) c.classList.add('active');
+  });
+}
+
+function toggleSol(btn) {
+  const sol = btn.nextElementSibling;
+  const isOpen = sol.classList.contains('open');
+  sol.classList.toggle('open', !isOpen);
+  btn.classList.toggle('open', !isOpen);
+  btn.innerHTML = isOpen
+    ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg> Voir la solution'
+    : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg> Masquer la solution';
+}
+
+// Active nav tracking
+const sections = document.querySelectorAll('.module');
+const navLinks = document.querySelectorAll('.nav-module-header');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      navLinks.forEach(l => l.classList.remove('active'));
+      const link = document.querySelector(`.nav-module-header[href="#${e.target.id}"]`);
+      if (link) link.classList.add('active');
+    }
+  });
+}, { threshold: 0.3 });
+sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>
